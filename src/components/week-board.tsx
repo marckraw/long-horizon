@@ -122,7 +122,9 @@ export function WeekBoard({ days, week }: WeekBoardProps) {
       return;
     }
 
-    setBoard((current) => moveBlockAcrossDays(current, activeId, activeDayId, overDayId, overId));
+    setBoard((current) =>
+      moveBlockAcrossDays(current, activeId, activeDayId, overDayId, overId),
+    );
   }
 
   function handleDragEnd(event: DragEndEvent) {
@@ -239,15 +241,19 @@ export function WeekBoard({ days, week }: WeekBoardProps) {
   }
 
   return (
-    <section className="flex min-h-0 flex-1 flex-col rounded-lg border border-slate-200 bg-white shadow-sm">
-      <div className="flex shrink-0 flex-col gap-3 border-b border-slate-200 p-3 lg:flex-row lg:items-center lg:justify-between">
+    <section className="flex min-h-0 flex-1 flex-col rounded-lg border border-slate-200 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+      <div className="flex shrink-0 flex-col gap-3 border-b border-slate-200 p-3 dark:border-neutral-800 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-col gap-1">
-          <p className="text-sm font-medium text-slate-500">Week view</p>
+          <p className="text-sm font-medium text-slate-500 dark:text-neutral-400">
+            Week view
+          </p>
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h2 className="text-xl font-semibold tracking-normal">
+            <h2 className="text-xl font-semibold tracking-normal text-slate-950 dark:text-neutral-50">
               {remainingHours}h open before overload
             </h2>
-            <span className="text-sm text-slate-500">{week.label}</span>
+            <span className="text-sm text-slate-500 dark:text-neutral-400">
+              {week.label}
+            </span>
           </div>
         </div>
 
@@ -255,8 +261,10 @@ export function WeekBoard({ days, week }: WeekBoardProps) {
           <MetricPill label="Committed" value={`${plannedHours}h`} />
           <MetricPill label="Capacity" value={`${week.capacityHours}h`} />
           <MetricPill label="Focus" value={`${week.focusHours}h`} />
-          <div className="hidden h-8 items-center rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-sm text-slate-600 sm:flex">
-            <span className="font-semibold text-slate-900">{loadPercent}%</span>
+          <div className="hidden h-8 items-center rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-sm text-slate-600 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 sm:flex">
+            <span className="font-semibold text-slate-900 dark:text-neutral-50">
+              {loadPercent}%
+            </span>
             <span className="ml-1">loaded</span>
           </div>
           <Button variant="outline" size="sm">
@@ -338,33 +346,38 @@ function DayColumn({
     <div
       ref={setNodeRef}
       className={cn(
-        "flex min-h-0 flex-col rounded-lg border border-slate-200 bg-slate-50 transition-colors",
-        isOver && "border-teal-300 bg-teal-50/40",
+        "flex min-h-0 flex-col rounded-lg border border-slate-200 bg-slate-50 transition-colors dark:border-neutral-800 dark:bg-neutral-950",
+        isOver &&
+          "border-teal-300 bg-teal-50/40 dark:border-neutral-600 dark:bg-neutral-900",
       )}
     >
-      <div className="shrink-0 border-b border-slate-200 p-3">
+      <div className="shrink-0 border-b border-slate-200 p-3 dark:border-neutral-800">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <h3 className="text-base font-semibold tracking-normal">{day.day}</h3>
-            <p className="text-sm text-slate-500">{day.date}</p>
+            <h3 className="text-base font-semibold tracking-normal text-slate-950 dark:text-neutral-50">
+              {day.day}
+            </h3>
+            <p className="text-sm text-slate-500 dark:text-neutral-400">
+              {day.date}
+            </p>
           </div>
           <span
             className={cn(
               "rounded-md border px-2 py-1 text-xs font-medium",
               overloaded
-                ? "border-red-200 bg-red-50 text-red-900"
-                : "border-slate-200 bg-white text-slate-600",
+                ? "border-red-200 bg-red-50 text-red-900 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-200"
+                : "border-slate-200 bg-white text-slate-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300",
             )}
           >
             {plannedHours}/{day.capacityHours}h
           </span>
         </div>
 
-        <div className="mt-3 h-2 rounded-full bg-white">
+        <div className="mt-3 h-2 rounded-full bg-white dark:bg-neutral-900">
           <div
             className={cn(
               "h-full rounded-full",
-              overloaded ? "bg-red-500" : "bg-teal-700",
+              overloaded ? "bg-red-500" : "bg-neutral-700 dark:bg-neutral-400",
             )}
             style={{ width: `${loadPercent}%` }}
           />
@@ -374,12 +387,12 @@ function DayColumn({
           {day.anchors.map((anchor) => (
             <span
               key={anchor}
-              className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-500"
+              className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-500 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400"
             >
               {anchor}
             </span>
           ))}
-          <span className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-500">
+          <span className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-500 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
             {day.energy}
           </span>
         </div>
@@ -401,7 +414,7 @@ function DayColumn({
           ))}
 
           <button
-            className="mt-auto flex h-10 items-center justify-center gap-2 rounded-lg border border-dashed border-slate-300 bg-white text-sm font-medium text-slate-500 transition-colors hover:border-slate-400 hover:text-slate-700"
+            className="mt-auto flex h-10 items-center justify-center gap-2 rounded-lg border border-dashed border-slate-300 bg-white text-sm font-medium text-slate-500 transition-colors hover:border-slate-400 hover:text-slate-700 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:border-slate-600 dark:hover:text-slate-200"
             onClick={() => onAddBlock(day.id)}
             type="button"
           >
@@ -437,13 +450,13 @@ function BlockDialog({
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-slate-950/30" />
-        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-lg border border-slate-200 bg-white p-4 shadow-xl">
-          <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-3">
+        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-lg border border-slate-200 bg-white p-4 shadow-xl dark:border-neutral-800 dark:bg-neutral-900">
+          <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-3 dark:border-neutral-800">
             <div>
-              <Dialog.Title className="text-lg font-semibold tracking-normal">
+              <Dialog.Title className="text-lg font-semibold tracking-normal text-slate-950 dark:text-neutral-50">
                 {isEditing ? "Edit planning block" : "Add planning block"}
               </Dialog.Title>
-              <Dialog.Description className="mt-1 text-sm text-slate-500">
+              <Dialog.Description className="mt-1 text-sm text-slate-500 dark:text-neutral-400">
                 {isEditing
                   ? "Update the block details or move it to another day."
                   : "Create a planned block for one day of this week."}
@@ -452,7 +465,7 @@ function BlockDialog({
             <Dialog.Close asChild>
               <button
                 type="button"
-                className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-neutral-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
                 aria-label="Close"
               >
                 <X className="size-4" aria-hidden />
@@ -468,10 +481,12 @@ function BlockDialog({
             }}
           >
             <label className="block space-y-1.5">
-              <span className="text-sm font-medium text-slate-700">Title</span>
+              <span className="text-sm font-medium text-slate-700 dark:text-neutral-300">
+                Title
+              </span>
               <input
                 autoFocus
-                className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400 focus:ring-3 focus:ring-ring/20"
+                className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400 focus:ring-3 focus:ring-ring/20 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-neutral-500"
                 onChange={(event) =>
                   onDraftChange((current) => ({
                     ...current,
@@ -485,9 +500,11 @@ function BlockDialog({
 
             <div className="grid gap-3 sm:grid-cols-3">
               <label className="block space-y-1.5">
-                <span className="text-sm font-medium text-slate-700">Day</span>
+                <span className="text-sm font-medium text-slate-700 dark:text-neutral-300">
+                  Day
+                </span>
                 <select
-                  className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none transition-colors focus:border-slate-400 focus:ring-3 focus:ring-ring/20"
+                  className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none transition-colors focus:border-slate-400 focus:ring-3 focus:ring-ring/20 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100 dark:focus:border-neutral-500"
                   onChange={(event) =>
                     onDraftChange((current) => ({
                       ...current,
@@ -505,9 +522,11 @@ function BlockDialog({
               </label>
 
               <label className="block space-y-1.5">
-                <span className="text-sm font-medium text-slate-700">Hours</span>
+                <span className="text-sm font-medium text-slate-700 dark:text-neutral-300">
+                  Hours
+                </span>
                 <input
-                  className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none transition-colors focus:border-slate-400 focus:ring-3 focus:ring-ring/20"
+                  className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none transition-colors focus:border-slate-400 focus:ring-3 focus:ring-ring/20 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100 dark:focus:border-neutral-500"
                   min="0.25"
                   onChange={(event) =>
                     onDraftChange((current) => ({
@@ -522,9 +541,11 @@ function BlockDialog({
               </label>
 
               <label className="block space-y-1.5">
-                <span className="text-sm font-medium text-slate-700">Status</span>
+                <span className="text-sm font-medium text-slate-700 dark:text-neutral-300">
+                  Status
+                </span>
                 <select
-                  className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm capitalize outline-none transition-colors focus:border-slate-400 focus:ring-3 focus:ring-ring/20"
+                  className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm capitalize outline-none transition-colors focus:border-slate-400 focus:ring-3 focus:ring-ring/20 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100 dark:focus:border-neutral-500"
                   onChange={(event) =>
                     onDraftChange((current) => ({
                       ...current,
@@ -541,9 +562,11 @@ function BlockDialog({
             </div>
 
             <label className="block space-y-1.5">
-              <span className="text-sm font-medium text-slate-700">Area</span>
+              <span className="text-sm font-medium text-slate-700 dark:text-neutral-300">
+                Area
+              </span>
               <input
-                className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400 focus:ring-3 focus:ring-ring/20"
+                className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400 focus:ring-3 focus:ring-ring/20 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-neutral-500"
                 onChange={(event) =>
                   onDraftChange((current) => ({
                     ...current,
@@ -556,9 +579,11 @@ function BlockDialog({
             </label>
 
             <label className="block space-y-1.5">
-              <span className="text-sm font-medium text-slate-700">Note</span>
+              <span className="text-sm font-medium text-slate-700 dark:text-neutral-300">
+                Note
+              </span>
               <textarea
-                className="min-h-24 w-full resize-none rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400 focus:ring-3 focus:ring-ring/20"
+                className="min-h-24 w-full resize-none rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400 focus:ring-3 focus:ring-ring/20 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-neutral-500"
                 onChange={(event) =>
                   onDraftChange((current) => ({
                     ...current,
@@ -570,7 +595,7 @@ function BlockDialog({
               />
             </label>
 
-            <div className="flex justify-end gap-2 border-t border-slate-200 pt-3">
+            <div className="flex justify-end gap-2 border-t border-slate-200 pt-3 dark:border-neutral-800">
               <Dialog.Close asChild>
                 <Button type="button" variant="outline">
                   Cancel
@@ -662,7 +687,7 @@ function PlanningBlockCard({
             <>
               <button
                 type="button"
-                className="rounded-md p-0.5 opacity-45 outline-none transition-opacity hover:bg-white/60 hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring"
+                className="rounded-md p-0.5 opacity-45 outline-none transition-opacity hover:bg-white/60 hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-slate-800/80"
                 aria-label={`Edit ${block.title}`}
                 onClick={onEdit}
               >
@@ -670,7 +695,7 @@ function PlanningBlockCard({
               </button>
               <button
                 type="button"
-                className="rounded-md p-0.5 opacity-45 outline-none transition-opacity hover:bg-white/60 hover:text-red-700 hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring"
+                className="rounded-md p-0.5 opacity-45 outline-none transition-opacity hover:bg-white/60 hover:text-red-700 hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-slate-800/80 dark:hover:text-red-300"
                 aria-label={`Delete ${block.title}`}
                 onClick={onDelete}
               >
@@ -680,7 +705,7 @@ function PlanningBlockCard({
           ) : null}
           <button
             type="button"
-            className="rounded-md p-0.5 opacity-45 outline-none transition-opacity hover:bg-white/60 hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-md p-0.5 opacity-45 outline-none transition-opacity hover:bg-white/60 hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-slate-800/80"
             aria-label={`Drag ${block.title}`}
             {...dragHandleProps}
           >
@@ -699,9 +724,11 @@ function PlanningBlockCard({
 
 function MetricPill({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-sm">
-      <span className="font-semibold text-slate-950">{value}</span>
-      <span className="text-slate-500">{label}</span>
+    <div className="flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-sm dark:border-neutral-800 dark:bg-neutral-950">
+      <span className="font-semibold text-slate-950 dark:text-neutral-50">
+        {value}
+      </span>
+      <span className="text-slate-500 dark:text-neutral-400">{label}</span>
     </div>
   );
 }

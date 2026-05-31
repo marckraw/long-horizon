@@ -312,9 +312,12 @@ export const statusTone: Record<Commitment["status"], string> = {
 };
 
 export const weekBlockTone: Record<WeekPlanBlock["status"], string> = {
-  protected: "border-teal-200 bg-teal-50 text-teal-950",
-  planned: "border-slate-200 bg-white text-slate-800",
-  tentative: "border-amber-200 bg-amber-50 text-amber-950",
+  protected:
+    "border-teal-200 bg-teal-50 text-teal-950 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:ring-1 dark:ring-teal-500/25",
+  planned:
+    "border-slate-200 bg-white text-slate-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100",
+  tentative:
+    "border-amber-200 bg-amber-50 text-amber-950 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:ring-1 dark:ring-amber-500/25",
 };
 
 export const overviewStats = [

@@ -26,8 +26,24 @@ export default function RootLayout({
   const content = (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                const theme = localStorage.getItem("long-horizon-theme");
+                const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                const shouldUseDark = theme ? theme === "dark" : prefersDark;
+                document.documentElement.classList.toggle("dark", shouldUseDark);
+                document.documentElement.style.colorScheme = shouldUseDark ? "dark" : "light";
+              } catch {}
+            `,
+          }}
+        />
+      </head>
       <body className="min-h-full bg-background text-foreground">
         {children}
       </body>
